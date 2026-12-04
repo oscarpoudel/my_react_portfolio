@@ -1,5 +1,6 @@
 .nav-bar {
     background: #181818;
+    --nav-icon-color: #a8a8b2;
     font-size: clamp(0.6rem, 1vw, 1.2rem); // scales with viewport width
 
     // height: 100%;
@@ -53,7 +54,7 @@
 
         a {
             font-size: 2.5em;
-            color: #4d4d4e;
+            color: var(--nav-icon-color);
             width: 100%;
             display: block;
             line-height: 51px;
@@ -61,6 +62,7 @@
             position: relative;
             text-decoration: none;
             text-align: center;
+            svg { color: inherit; }
 
 
 
@@ -179,6 +181,27 @@
 }
 .nav-bar nav a.gallery-link:after { content: 'GALLERY'; }
 
+.nav-bar .sidebar-actions {
+    display: contents;
+}
+
+.nav-bar .theme-toggle {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 2px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--nav-icon-color);
+    font-size: clamp(20px, 1.7vw, 26px);
+    cursor: pointer;
+    &:hover { color: #ffd700; }
+    &:focus-visible { outline: 2px solid #ffd700; outline-offset: 2px; }
+}
 
 @media only screen and (max-width:600px) {
     .nav-bar {
@@ -189,7 +212,6 @@
         margin: 0;
         top: 0;
         height: 8rem;
-        transition: all 0.3s ease-in-out;
 
         .logo {
             justify-content: center;
@@ -294,28 +316,46 @@
             }
         }
 
+        .sidebar-actions {
+            display: flex;
+            flex: 0 0 25%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            margin: 0;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+        }
+
         .social {
             color: white;
             display: block;
             position: relative;
-            line-height: 80px;
+            line-height: 1;
             align-items: center;
             text-align: right;
-            padding-right: 20px;
-            margin: auto;
-            font-size: 25px;
+            margin: 0;
+            font-size: 20px;
             right: 0;
-            width: 25%;
+            width: auto;
 
             .social_button {
                 transition: all 1s ease-in-out;
                 background: none;
                 color: inherit;
                 border: none;
+                display: grid;
+                place-items: center;
+                width: 40px;
+                height: 40px;
                 padding: 0;
                 font: inherit;
                 cursor: pointer;
                 outline: inherit;
+                &:focus-visible { outline: 2px solid #ffd700; outline-offset: -2px; }
             }
 
             .social_button.open {
@@ -344,7 +384,7 @@
 }
 
 
-@media only screen and (min-width:600px) {
+@media only screen and (min-width:601px) {
     .nav-bar {
         width: 6vw;
         min-width: 70px;
@@ -511,7 +551,7 @@
   }
 }
 
-@media only screen and (min-width: 600px) and (max-height: 990px) {
+@media only screen and (min-width: 601px) and (max-height: 990px) {
   .nav-bar {
     position: fixed;
     top: 0;
@@ -626,4 +666,26 @@
   .nav-bar .social-top ul li a:hover svg {
     color: #ffd700 !important;
   }
+}
+
+@media (min-width: 601px) and (max-height: 840px) {
+  .nav-bar nav {
+    top: auto;
+    bottom: 80px;
+    height: auto;
+    gap: 0;
+
+    a {
+      display: grid;
+      place-items: center;
+      height: clamp(22px, 6vh, 50px);
+      padding-bottom: 0;
+      line-height: 1;
+      &:after { top: 50%; bottom: auto; transform: translateY(-50%); padding: 0; }
+    }
+  }
+}
+
+@media (min-width: 601px) and (max-height: 440px) {
+  .nav-bar .logo .myName { display: none; }
 }

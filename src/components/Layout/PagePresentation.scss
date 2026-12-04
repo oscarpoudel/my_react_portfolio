@@ -87,7 +87,7 @@
   padding: 4px;
   border: 0;
   border-radius: 30px;
-  background: #e6e8db;
+  background: var(--surface-muted);
   button {
     display: inline-flex;
     align-items: center;
@@ -96,15 +96,15 @@
     border: 0;
     border-radius: 30px;
     background: transparent;
-    color: #47513d;
+    color: var(--text-muted);
     font-size: 14px;
     font-weight: 500;
     span { font-size: 12px; font-weight: 500; opacity: .9; }
-    &:hover { background: #d9ddcd; }
+    &:hover { background: var(--surface-hover); }
     &[aria-pressed='true'], &[aria-pressed='true']:hover {
-      background: #24271f;
-      color: #fafbf3;
-      box-shadow: 0 3px 8px #20221e18;
+      background: var(--selected-bg);
+      color: var(--selected-text);
+      box-shadow: 0 3px 8px var(--shadow);
     }
   }
 }
@@ -113,7 +113,7 @@
   .container.research-page .research-topic-buttons {
     width: 100%; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; gap: 3px; padding: 3px; scroll-padding-inline: 6px; scrollbar-width: thin;
     &::-webkit-scrollbar { height: 3px; }
-    &::-webkit-scrollbar-thumb { background: #aab69a; border-radius: 3px; }
+    &::-webkit-scrollbar-thumb { background: var(--control-border); border-radius: 3px; }
     button { flex: 0 0 auto; white-space: nowrap; min-height: 32px; padding: 7px 10px; gap: 6px; font-size: 12px; span { font-size: 10px; } }
   }
 }

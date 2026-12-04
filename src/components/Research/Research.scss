@@ -1,11 +1,11 @@
 ﻿.container.research-page {
   scroll-behavior: smooth;
   .page-title { text-align: left; font: 400 clamp(34px, 4vw, 56px)/1.1 'Coolvetica', Helvetica, sans-serif; }
-  .research-filters { margin-bottom: 22px; padding: 18px 0 14px; border-top: 1px solid #cdd5bd; border-bottom: 1px solid #cdd5bd; }
-  .research-topic-buttons { display: flex; flex-wrap: wrap; gap: 8px; button { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #ccd5bd; border-radius: 24px; background: transparent; padding: 10px 13px; color: #566448; font: inherit; font-size: 11px; letter-spacing: 0; cursor: pointer; span { opacity: .7; font-size: 9px; } &[aria-pressed='true'] { background: #293122; border-color: var(--topic-accent, #293122); color: #fafbf2; } &:hover { border-color: var(--topic-accent, #6e8059); } } }
-  .research-filter-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; font-size: 14px; color: #4f6043; letter-spacing: 0; label { display: flex; align-items: center; gap: 10px; span { font-size: 13px; } } select { padding: 9px 12px; border: 1px solid #aab99a; background: #fafbf4; color: #35472a; font: inherit; font-size: 14px; max-width: 100%; } }
-  .research-filters button:focus-visible, .research-filters select:focus-visible { outline: 3px solid #ad962c; outline-offset: 3px; }
-  .research-empty { text-align: center; padding: 35px 10px; font-size: 14px; color: #68795a; button { border: 1px solid #b4c29c; background: #e5ecd8; color: #475c30; padding: 10px 16px; cursor: pointer; } }
+  .research-filters { margin-bottom: 22px; padding: 18px 0 14px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .research-topic-buttons { display: flex; flex-wrap: wrap; gap: 8px; button { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--border); border-radius: 24px; background: transparent; padding: 10px 13px; color: var(--text-muted); font: inherit; font-size: 11px; letter-spacing: 0; cursor: pointer; span { opacity: .7; font-size: 9px; } &[aria-pressed='true'] { background: var(--selected-bg); border-color: var(--topic-accent, var(--selected-bg)); color: var(--selected-text); } &:hover { border-color: var(--topic-accent, var(--control-border)); } } }
+  .research-filter-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; font-size: 14px; color: var(--text-muted); letter-spacing: 0; label { display: flex; align-items: center; gap: 10px; span { font-size: 13px; } } select { padding: 9px 12px; border: 1px solid var(--control-border); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; max-width: 100%; } }
+  .research-filters button:focus-visible, .research-filters select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .research-empty { text-align: center; padding: 35px 10px; font-size: 14px; color: var(--text-muted); button { border: 1px solid var(--border); background: var(--surface-muted); color: var(--text); padding: 10px 16px; cursor: pointer; } }
   .research-list {
     display: flex;
     flex-direction: column;
@@ -17,27 +17,38 @@
     min-width: 0;
     width: 100%;
     padding: clamp(14px, 1.4vw, 22px);
-    border: 2px solid #000;
-    border-radius: 8px;
-    background: #bbd1c5;
-    font-size: clamp(1.4rem, calc(1.2rem + .3vw), 1.8rem);
-    line-height: 1.65;
+    border: 1px solid var(--control-border);
+    background: var(--surface-muted);
+    font: 400 var(--reading-size)/1.65 var(--reading-font);
     letter-spacing: .1px;
-    color: #20251e;
+    color: var(--text);
     overflow-wrap: anywhere;
-    transition: border-color .3s ease;
-    &:hover { border-color: #ffd700; }
-    .id-number { display: inline; margin-right: .5em; font-size: inherit; line-height: inherit; font-weight: 700; color: #41493b; }
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
+    &:focus-within { box-shadow: 0 12px 26px var(--shadow); }
+    .id-number { display: inline; margin-right: .5em; font-size: inherit; line-height: inherit; font-weight: 700; color: var(--text-muted); }
     .citation-text { display: inline; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
-    .paper-link { display: inline; margin-left: .4em; font-size: inherit; line-height: inherit; letter-spacing: inherit; color: #0056b3; text-decoration: underline; text-underline-offset: 3px; &:hover { color: #003580; } &:focus-visible { outline: 2px solid #0056b3; outline-offset: 3px; } }
+    .paper-link { display: inline; margin-left: .4em; font-size: inherit; line-height: inherit; letter-spacing: inherit; color: var(--link); text-decoration: underline; text-underline-offset: 3px; &:hover { color: var(--link-hover); } &:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; } }
   }
+}
+@media (hover: hover) {
+  .container.research-page .citation-box:hover {
+    box-shadow: 0 12px 26px var(--shadow);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .container.research-page .citation-box {
+    &:hover, &:focus-within { transform: translateY(-3px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .container.research-page .citation-box { transition: none; }
 }
 @media (max-width: 600px) {
   .container.research-page .page-title { font-size: clamp(23px, 6.6vw, 28px); line-height: 1.12; margin: 0 0 12px; }
   .container.research-page {
     .research-filters { padding: 8px 0; margin-bottom: 12px; }
     .research-filter-bottom { align-items: center; flex-direction: row; gap: 8px; margin-top: 8px; font-size: 12px; > span { white-space: nowrap; } label { min-width: 0; width: auto; flex: 0 1 190px; margin-left: auto; > span { display: none; } } select { width: 100%; padding: 6px 8px; font-size: 12px; min-height: 32px; } }
-    .citation-box { font-size: 13px; line-height: 1.6; padding: 12px; }
+    .citation-box { padding: 12px; }
     .research-list { gap: 12px; }
   }
   .container.research-page .citation-box .paper-link { display: block; width: fit-content; margin: 8px 0 0; }

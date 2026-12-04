@@ -45,7 +45,7 @@
     
     h1{
             font-family: 'Coolvetica';
-            color:#000000;
+            color:var(--text);
             font-weight: 400;
             margin-top: 0;
             position:relative;
@@ -76,7 +76,7 @@
         }
         p{
             font-size: 14px;
-            color: white;
+            color: var(--text);
             font-family: sans-serif;
             font-weight: 400;
             
@@ -194,7 +194,7 @@
     h1{
             font-size:50px;
             font-family: 'Coolvetica';
-            color:#000000;
+            color:var(--text);
             font-weight: 400;
             margin-top: 0;
             position:relative;
@@ -225,7 +225,7 @@
         }
         p{
             font-size: 14px;
-            color: white;
+            color: var(--text);
             font-family: Helvetica;
             font-weight: 400;
             min-width: fit-content;

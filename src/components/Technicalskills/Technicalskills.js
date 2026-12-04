@@ -74,7 +74,7 @@ const TechnicalSkills = () => {
         {skills.map((skill) => <section className="skill-box" key={skill.title}><h2>{skill.title}</h2><p>{skill.tools}</p></section>)}
       </div>
       <aside ref={iconField} className={`skills-right ${paused || hidden || reduced ? 'motion-paused' : ''}`} aria-label="Animated technology icons">
-        <div className="icon-field-heading"><span>ACROSS DISCIPLINES</span><button onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Resume animation' : 'Pause animation'}</button></div>
+        <div className="icon-field-heading"><span>Across disciplines</span><button onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Resume animation' : 'Pause animation'}</button></div>
         <div className="floating-icons-container" aria-hidden="true">
           {icons.map((Icon, index) => <div className="floating-icon" key={index} style={{ ...locations[index], color: `hsl(${(index * 47 + 22) % 360}, 55%, 40%)`, '--bob-delay': `${-index * .37}s` }}><Icon /></div>)}
         </div>

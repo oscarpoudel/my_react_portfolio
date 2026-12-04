@@ -3,10 +3,21 @@ import LogoS from '../../assets/images/trans_logo_black.png';
 import React,{useState} from 'react'
 import { Link,NavLink } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faImages, faLaptop,faScrewdriverWrench, faBookBookmark, faEnvelope,faGraduationCap,faHome,faPeoplePulling,faUser, } from '@fortawesome/free-solid-svg-icons';
+import { faImages, faLaptop,faScrewdriverWrench, faBookBookmark, faEnvelope,faGraduationCap,faHome,faMoon,faPeoplePulling,faSun,faUser, } from '@fortawesome/free-solid-svg-icons';
 import { faOrcid,faLinkedin, faGithub, faYoutube } from '@fortawesome/free-brands-svg-icons';
 const Sidebar = () => {
     const [isShown, setIsShown] = useState(false);
+    const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+    const toggleTheme = () => {
+        const theme = isDark ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        setIsDark(!isDark);
+        try {
+            localStorage.setItem('portfolio-theme', theme);
+        } catch {
+            // The active theme still works when storage is unavailable.
+        }
+    };
     const socialClicked =()=>{
         setIsShown(current => !current);
         console.log('div clicked')
@@ -91,10 +102,15 @@ const Sidebar = () => {
         </ul>
         </div>
 
-        <div className ='social'  >
-            <button className={`social_button ${isShown && "open"}`} onClick={socialClicked}>
-            <FontAwesomeIcon icon={faPeoplePulling} />
+        <div className="sidebar-actions">
+            <button type="button" className="theme-toggle" aria-label="Dark mode" aria-pressed={isDark} title={isDark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
+                <FontAwesomeIcon icon={isDark ? faSun : faMoon} aria-hidden="true" />
             </button>
+            <div className='social'>
+                <button className={`social_button ${isShown && "open"}`} onClick={socialClicked}>
+                    <FontAwesomeIcon icon={faPeoplePulling} />
+                </button>
+            </div>
         </div>
     </div>
   )

@@ -17,19 +17,19 @@
     .project_detail-title {
            
       font-size: clamp(1.5rem, 5vw, 3rem);
-      color: black;
+      color: var(--text);
       margin:0px;
     }
 
     .project-subtitle {
       font-size: clamp(1.1rem, 4vw, 2.1rem);
-      color: #555;
+      color: var(--text-muted);
       font-weight: 550;
       margin:0px;
     }
     .project-url {
       
-      color: #555;
+      color: var(--text-muted);
       
       h3{
         font-size: clamp(1.4rem, 4vw, 2.3rem) !important;
@@ -39,7 +39,7 @@
 
   .divider {
     height: 10px;
-    background-color: #7cb897;
+    background-color: var(--border);
     margin: 10px auto;
     width: 40vh;
     justify-content:center;
@@ -56,7 +56,7 @@
 
   gap: clamp(1rem, 3vw, 2rem);
   padding-bottom: clamp(3rem, 4vh, 4rem);
-  border: 2px solid rgb(0, 0, 0);
+  border: 2px solid var(--border);
   border-radius: 8px;
 
   .project-content {

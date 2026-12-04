@@ -1,7 +1,7 @@
 .styled-project {
   // max-width: 80%;
   // margin: 0 auto;
-  background-color: #d8ebe0;
+  background-color: var(--surface);
   // border: 1px solid black;
   padding: clamp(2rem, 4vw, 2rem);
   // border-radius: 8px;
@@ -26,17 +26,17 @@
 
   h2 {
     font-size: clamp(1.8rem, 6vw, 3rem);
-    color: #003366;
+    color: var(--text);
   }
 
   h3 {
     font-size: clamp(1.8rem, 6vw, 3rem);
-    color: #005599;
+    color: var(--text);
   }
 
   h4 {
     font-size: clamp(1.5rem, 5vw, 2.2rem);
-    color: #000000;
+    color: var(--text);
     margin:0px;
   }
 
@@ -89,7 +89,7 @@
   .caption {
     text-align: center;
     font-size: clamp(1rem, 3vw, 2rem);
-    color: #345;
+    color: var(--text-muted);
     margin-bottom: 1.2rem;
     margin-top: -0.5rem;
     font-style: italic;
@@ -97,7 +97,7 @@
   }
 
   strong {
-    color: #000000;
+    color: var(--text);
   }
 
   // Responsive: stacked images on smaller screens

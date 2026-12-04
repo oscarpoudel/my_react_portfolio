@@ -40,7 +40,7 @@ export default function ExpertiseCarousel({ introDelay = 0 }) {
   }, [active, paused, hovered, hidden, reduced, ready]);
   const move = (direction) => setActive((current) => (current + direction + topics.length) % topics.length);
   return <section className="expertise-carousel" aria-label="Research expertise carousel" aria-roledescription="carousel">
-    <div className="expertise-heading"><span className="expertise-kicker">AREAS I WORK IN</span><span className="expertise-counter">0{active + 1} / 05</span></div>
+    <div className="expertise-heading"><span className="expertise-kicker">Areas I work in</span><span className="expertise-counter">{active + 1} / {topics.length}</span></div>
     <div className="expertise-reel" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setHovered(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false); }}>
       {topics.map((topic, index) => {
         let offset = (index - active + topics.length) % topics.length;
@@ -50,7 +50,7 @@ export default function ExpertiseCarousel({ introDelay = 0 }) {
         </button>;
       })}
     </div>
-    <div className="expertise-bottom"><div><span className="expertise-kicker">IN FOCUS</span><h2>{topics[active].title}</h2></div><div className="expertise-controls"><button onClick={() => move(-1)} aria-label="Previous expertise">↑</button><button onClick={() => setPaused(!paused)} aria-label={paused ? 'Play expertise carousel' : 'Pause expertise carousel'} aria-pressed={paused}>{paused ? '▶' : 'Ⅱ'}</button><button onClick={() => move(1)} aria-label="Next expertise">↓</button></div></div>
+    <div className="expertise-bottom"><div><span className="expertise-kicker">In focus</span><h2>{topics[active].title}</h2></div><div className="expertise-controls"><button onClick={() => move(-1)} aria-label="Previous expertise">↑</button><button onClick={() => setPaused(!paused)} aria-label={paused ? 'Play expertise carousel' : 'Pause expertise carousel'} aria-pressed={paused}>{paused ? '▶' : 'Ⅱ'}</button><button onClick={() => move(1)} aria-label="Next expertise">↓</button></div></div>
     <div className="expertise-progress" aria-hidden="true">{topics.map((topic, index) => <span key={topic.title} className={index === active ? 'is-active' : ''} />)}</div>
   </section>;
 }

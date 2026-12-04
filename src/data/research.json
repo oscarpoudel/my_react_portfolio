@@ -1,6 +1,17 @@
 {
   "papers": [
     {
+      "id": 20,
+      "citation": "[J9.] Poudel, O., & Assaad, R. H. (2026). A multimodal wearable human-robot interaction interface for construction robotics: EMG physiological and IMU motion sensor fusion with a gated transformer-temporal convolution neural network architecture. Measurement, 123947.",
+      "link": "https://doi.org/10.1016/j.measurement.2026.123947",
+      "categories": [
+        "robotics",
+        "sensing",
+        "ai"
+      ],
+      "type": "journal"
+    },
+    {
       "id": 19,
       "citation": "[J8.] Poudel, O., Assaad, R. H., Park, A. B., & Awada, M. (2027; published online 2026). MAESTRO: Fine-Tuned Multiagent Large Action Model-Based GenAI Assistant Integrating IoT Sensing, Smart Control, and Extended Reality for Human-Building Interaction. Journal of Computing in Civil Engineering, 41(1). ",
       "link": "https://doi.org/10.1061/JCCEE5.CPENG-7915",

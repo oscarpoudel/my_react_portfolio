@@ -72,7 +72,7 @@ function Collection({ items, playing, onOpen }) {
         {item.type === 'video' ? <MotionVideo key={item.file} item={item} active={playing} /> : <img key={item.file} src={mediaUrl(item.preview || item.file, 1600)} alt={item.alt || item.title} />}
       </button>
       <div className="collection-controls">
-        <div className="collection-description"><span>{String(index + 1).padStart(2, '0')} / {items.length}{item.type === 'video' ? ' · FILM' : ''}</span><h2>{item.title}</h2></div>
+        <div className="collection-description"><span>{index + 1} / {items.length}{item.type === 'video' ? ' · Film' : ''}</span><h2>{item.title}</h2></div>
         <div className="collection-arrows"><button onClick={() => advance(-1)} aria-label="Previous slide"><FiArrowLeft aria-hidden="true" /></button><button onClick={() => advance(1)} aria-label="Next slide"><FiArrowRight aria-hidden="true" /></button></div>
       </div>
     </div>
@@ -220,7 +220,7 @@ export default function Gallery() {
   return <main className={`gallery-page is-${mode}`}>
     <div className="gallery-inner">
       <header className="gallery-header">
-        <div className="gallery-eyebrow"><span className="gallery-dot" /> THE PERSONAL ARCHIVE <span>OSCAR POUDEL</span></div>
+        <div className="gallery-eyebrow"><span className="gallery-dot" /> The personal archive <span>Oscar Poudel</span></div>
         <div className="gallery-title-row"><h1>Life, in <span>frames.</span></h1><span className="gallery-handwritten">a little beyond the research</span></div>
         <div className="gallery-intro"><p>The PhD journey. The people. The in-between. A growing collection of moments along the way.</p></div>
       </header>
@@ -235,8 +235,8 @@ export default function Gallery() {
       <div className={`gallery-wall ${mode}`} ref={wallRef}>
         {displayed.map((item, index) => <button className={`gallery-card ${leaving.includes(index) ? 'is-leaving' : ''}`} key={mode === 'showcase' ? index : item.file} onClick={() => setOpenFile(item.file)} aria-label={`Open ${item.type === 'video' ? 'video' : 'photo'}: ${item.title}`} >
           <div className="gallery-card-media" key={item.file}>{item.type === 'video' ? <MotionVideo item={item} active={playing} /> : <img src={mediaUrl(item.preview || item.file, 1200)} alt={item.alt || item.title} width={item.width} height={item.height} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />}</div>
-          {item.type === 'video' && <span className="gallery-video-badge"><FiFilm aria-hidden="true" /> FILM</span>}
-          <span className="gallery-caption"><span>{item.tags[0] || (item.type === 'video' ? 'IN MOTION' : 'LIFE & THE PHD')}</span><strong>{item.title}</strong></span>
+          {item.type === 'video' && <span className="gallery-video-badge"><FiFilm aria-hidden="true" /> Film</span>}
+          <span className="gallery-caption"><span>{item.tags[0] || (item.type === 'video' ? 'In motion' : 'Life & the PhD')}</span><strong>{item.title}</strong></span>
           <span className="gallery-open" aria-hidden="true"><FiArrowUpRight /></span>
         </button>)}
       </div>
