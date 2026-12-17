@@ -1,4 +1,108 @@
 {
+  "39": {
+    "papers": [
+      19
+    ],
+    "cover": {
+      "sourceFile": "19_cover_image.jpg",
+      "title": "MYONIC wearable and robot-arm setup",
+      "caption": "The wearable prototype shown alongside the robot arm used for physical validation.",
+      "width": 1200,
+      "height": 1600,
+      "src": "images/projects/39/cover.webp",
+      "original": "images/projects/39/cover.webp"
+    },
+    "methodology": [
+      {
+        "title": "Synchronize muscle and motion signals",
+        "description": "Record muscle activation from six EMG channels and hand and wrist motion from three IMUs on a shared ESP32-S3 clock."
+      },
+      {
+        "title": "Decode gestures and continuous poses",
+        "description": "Fuse EMG and IMU features with gated temporal convolutions and transformer attention. The model recognizes discrete gestures and estimates continuous target position and orientation."
+      },
+      {
+        "title": "Test closed-loop robot control",
+        "description": "Send target poses to ROS 2 and MoveIt for collision-aware motion planning. Evaluate the control loop in Unity and on a physical robot arm."
+      }
+    ],
+    "skills": [
+      {
+        "area": "Wearable hardware",
+        "items": [
+          "EMG and IMU sensing",
+          "ESP32-S3",
+          "PCB design",
+          "3D printing"
+        ]
+      },
+      {
+        "area": "Multimodal learning and robotics",
+        "items": [
+          "Sensor fusion",
+          "Temporal deep learning",
+          "ROS 2 and MoveIt",
+          "Sim-to-real validation"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "sourceFile": "19_hardware_system_overview.png",
+        "title": "Wearable hardware architecture",
+        "caption": "EMG acquisition, inertial sensors, and the ESP32-S3 controller connect to a wireless inference server.",
+        "width": 792,
+        "height": 483,
+        "src": "images/projects/39/hardware-overview.webp",
+        "original": "images/projects/39/hardware-overview.webp"
+      },
+      {
+        "sourceFile": "19_hardware_on_hand.png",
+        "title": "Hand and wrist sensor placement",
+        "caption": "Two views of the wearable show how the sensing modules attach to the hand and forearm.",
+        "width": 2104,
+        "height": 830,
+        "src": "images/projects/39/sensor-placement.webp",
+        "original": "images/projects/39/sensor-placement.webp"
+      },
+      {
+        "sourceFile": "19_hardware_pcb_design_and_print.png",
+        "title": "Custom PCB design",
+        "caption": "Circuit schematics and board designs for the wearable sensing electronics.",
+        "width": 2600,
+        "height": 1070,
+        "src": "images/projects/39/custom-pcb.webp",
+        "original": "images/projects/39/custom-pcb.webp"
+      },
+      {
+        "sourceFile": "19_hardware_3d_prints.png",
+        "title": "3D-printed housings and mounts",
+        "caption": "Prototype housings and mounting hardware alongside the assembled wearable.",
+        "width": 2600,
+        "height": 867,
+        "src": "images/projects/39/prototype-housing.webp",
+        "original": "images/projects/39/prototype-housing.webp"
+      },
+      {
+        "sourceFile": "19_deep_learning_architecture.png",
+        "title": "GT2CN sensor-fusion model",
+        "caption": "The gated transformer-temporal convolution network combines EMG and IMU features for gesture classification and continuous pose estimation.",
+        "width": 1651,
+        "height": 756,
+        "src": "images/projects/39/fusion-model.webp",
+        "original": "images/projects/39/fusion-model.webp"
+      },
+      {
+        "sourceFile": "19_working_of_end_to_end_pipeline.png",
+        "title": "Conduit manipulation demonstration",
+        "caption": "The physical robot arm follows commands from the wearable to grasp, align, and place a conduit.",
+        "width": 1570,
+        "height": 1323,
+        "src": "images/projects/39/validation-pipeline.webp",
+        "original": "images/projects/39/validation-pipeline.webp"
+      }
+    ]
+  },
   "18": {
     "papers": [
       18

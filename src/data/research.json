@@ -2,7 +2,7 @@
   "papers": [
     {
       "id": 20,
-      "citation": "[J9.] Poudel, O., & Assaad, R. H. (2026). A multimodal wearable human-robot interaction interface for construction robotics: EMG physiological and IMU motion sensor fusion with a gated transformer-temporal convolution neural network architecture. Measurement, 123947.",
+      "citation": "[J9.] Poudel, O., & Assaad, R. H. (2027; published online 2026). A multimodal wearable human-robot interaction interface for construction robotics: EMG physiological and IMU motion sensor development and fusion with a gated transformer-temporal deep learning convolution neural network architecture. Measurement, 296, 123947.",
       "link": "https://doi.org/10.1016/j.measurement.2026.123947",
       "categories": [
         "robotics",

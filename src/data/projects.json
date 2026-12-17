@@ -1033,6 +1033,46 @@
           "url": "https://doi.org/10.1061/9780784486122.050"
         }
       ]
+    },
+    {
+      "id": 39,
+      "title": "MYONIC: Wearable Robot Control",
+      "description": "A custom hand and wrist wearable that fuses muscle activity (EMG) with motion (IMU) for gesture commands and continuous robot-arm control.",
+      "URL": "https://doi.org/10.1016/j.measurement.2026.123947",
+      "categories": [
+        "robotics",
+        "sensing",
+        "ai"
+      ],
+      "platforms": [
+        "Wearable",
+        "Robotic arm"
+      ],
+      "tags": [
+        "EMG and IMU",
+        "Sensor fusion",
+        "ROS 2"
+      ],
+      "origin": "research",
+      "status": "Research system",
+      "year": 2026,
+      "detailComponent": false,
+      "publications": [
+        {
+          "citation": "Poudel, O., & Assaad, R. H. (2027; published online 2026). A multimodal wearable human-robot interaction interface for construction robotics: EMG physiological and IMU motion sensor development and fusion with a gated transformer-temporal deep learning convolution neural network architecture. Measurement, 296, 123947.",
+          "url": "https://doi.org/10.1016/j.measurement.2026.123947"
+        }
+      ],
+      "links": [
+        {
+          "label": "Read the paper",
+          "url": "https://doi.org/10.1016/j.measurement.2026.123947"
+        }
+      ],
+      "overview": [
+        "The study reported 93% gesture classification accuracy. In continuous pose inference, it reported a position error of about 0.039 m and an orientation error of about 8.1 degrees.",
+        "Closed-loop experiments tested how the wearable translated hand movements into robot commands in simulation and on a physical robot. The study included pick-and-place and a physical conduit alignment and placement demonstration."
+      ]
     }
   ]
 }
